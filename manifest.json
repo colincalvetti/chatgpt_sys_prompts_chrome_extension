@@ -1,0 +1,21 @@
+{
+    "manifest_version": 3,
+    "name": "AI Prompt Launcher",
+    "description": "Select a prompt from Google Sheets and run it in ChatGPT.",
+    "version": "2.0",
+    "permissions": [
+        "tabs",
+        "scripting"
+    ],
+    "host_permissions": [
+        "https://docs.google.com/*",
+        "https://chatgpt.com/*"
+    ],
+    "action": {
+        "default_popup": "popup.html",
+        "default_title": "AI Prompt Launcher"
+    },
+    "background": {
+        "service_worker": "background.js"
+    }
+}
