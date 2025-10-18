@@ -1,21 +1,37 @@
 {
     "manifest_version": 3,
     "name": "AI Prompt Launcher",
-    "description": "Select a prompt from Google Sheets and run it in ChatGPT.",
-    "version": "2.0",
+    "description": "Streamline your ChatGPT workflow with custom prompts from Google Sheets and context transfer between chats.",
+    "version": "2.1",
     "permissions": [
         "tabs",
-        "scripting"
+        "scripting",
+        "storage",
+        "activeTab",
+        "notifications"
     ],
     "host_permissions": [
         "https://docs.google.com/*",
-        "https://chatgpt.com/*"
+        "https://chatgpt.com/*",
+        "https://www.google.com/",
+        "<all_urls>"
     ],
     "action": {
-        "default_popup": "popup.html",
         "default_title": "AI Prompt Launcher"
     },
     "background": {
         "service_worker": "background.js"
+    },
+    "content_scripts": [
+        {
+            "matches": ["http://*/*", "https://*/*"],
+            "js": ["content.js"],
+            "run_at": "document_end"
+        }
+    ],
+    "icons": {
+        "16": "icon16.png",
+        "48": "icon48.png",
+        "128": "icon128.png"
     }
 }
